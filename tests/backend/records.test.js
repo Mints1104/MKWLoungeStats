@@ -98,15 +98,15 @@ test("GET /api/records rejects seasons that have not started", async () => {
 test("GET /api/records computes the current season from the table list and caches it", async (t) => {
   const mock = t.mock.method(axios, "get", async (url, config) => {
     assert.match(String(url), /\/api\/table\/list$/);
-    assert.deepEqual(config.params, { game: "mkworld12p", season: 3 });
+    assert.deepEqual(config.params, { game: "mkworld12p", season: 4 });
     return { data: [table(1, {}, [[score("Live", 111)]])] };
   });
 
-  const first = await request(app).get("/api/records?season=3&game=mkworld12p");
-  const second = await request(app).get("/api/records?season=3&game=mkworld12p");
+  const first = await request(app).get("/api/records?season=4&game=mkworld12p");
+  const second = await request(app).get("/api/records?season=4&game=mkworld12p");
 
   assert.equal(first.status, 200);
-  assert.equal(first.body.season, 3);
+  assert.equal(first.body.season, 4);
   assert.equal(first.body.game, "mkworld12p");
   assert.equal(first.body.formats[0].tiers[0].records[0].score, 111);
   assert.equal(
@@ -123,7 +123,7 @@ test("GET /api/records reports an upstream timeout as 504 without caching", asyn
     throw error;
   });
 
-  const response = await request(app).get("/api/records?season=3&game=mkworld24p");
+  const response = await request(app).get("/api/records?season=4&game=mkworld24p");
   assert.equal(response.status, 504);
   assert.equal(response.headers["cache-control"], undefined);
 });

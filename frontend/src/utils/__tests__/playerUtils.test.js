@@ -108,6 +108,16 @@ describe("playerUtils", () => {
       expect(getRankForMmrValue(15000, 3, 12).name).toBe("Grandmaster");
     });
 
+    it("should use season 4 thresholds for 12-player MMR", () => {
+      expect(getRankForMmrValue(9999, 4, 12).name).toBe("Platinum");
+      expect(getRankForMmrValue(10000, 4, 12).name).toBe("Sapphire");
+      expect(getRankForMmrValue(11500, 4, 12).name).toBe("Ruby");
+      expect(getRankForMmrValue(13000, 4, 12).name).toBe("Diamond");
+      expect(getRankForMmrValue(14500, 4, 12).name).toBe("Master");
+      expect(getRankForMmrValue(15499, 4, 12).name).toBe("Master");
+      expect(getRankForMmrValue(15500, 4, 12).name).toBe("Grandmaster");
+    });
+
     it("should preserve season 2 thresholds for 12-player MMR", () => {
       expect(getRankForMmrValue(7500, 2, 12).name).toBe("Platinum");
       expect(getRankForMmrValue(9000, 2, 12).name).toBe("Sapphire");

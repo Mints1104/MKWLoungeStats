@@ -10,6 +10,7 @@ import {
 import Leaderboard from "../Leaderboard";
 import { SettingsProvider } from "../context/SettingsContext.jsx";
 import { loungeApi } from "../api/loungeApi";
+import { CURRENT_SEASON } from "../config/seasons";
 
 vi.mock("../api/loungeApi", async (importOriginal) => ({
   ...(await importOriginal()),
@@ -196,7 +197,7 @@ describe("Leaderboard extras", () => {
 
     expect(loungeApi.getPlayerLeaderboardEntry).toHaveBeenCalledWith(
       "target",
-      3,
+      CURRENT_SEASON,
       24,
       expect.anything(),
     );
@@ -310,7 +311,7 @@ describe("Leaderboard request budget and URL params", () => {
       expect.objectContaining({
         page: 1,
         pageSize: 50,
-        season: 3,
+        season: CURRENT_SEASON,
         mmrType: 24,
         minMmr: "",
       }),

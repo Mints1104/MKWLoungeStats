@@ -4,6 +4,7 @@ import { MemoryRouter, Route, Routes, useLocation } from "react-router-dom";
 import PlayerInfo from "../PlayerInfo";
 import { SettingsProvider } from "../context/SettingsContext.jsx";
 import { loungeApi } from "../api/loungeApi";
+import { CURRENT_SEASON } from "../config/seasons";
 import { clearSuggestionCache } from "../hooks/usePlayerSuggestions";
 
 vi.mock("../api/loungeApi", async (importOriginal) => ({
@@ -48,7 +49,7 @@ describe("PlayerInfo search", () => {
     });
 
     expect(screen.getByTestId("location").textContent).toBe(
-      "/player/Guti?season=3&mmrType=24",
+      `/player/Guti?season=${CURRENT_SEASON}&mmrType=24`,
     );
   });
 
@@ -85,7 +86,7 @@ describe("PlayerInfo search", () => {
 
     expect(await screen.findByRole("option", { name: /KronoX/ })).toBeTruthy();
     expect(loungeApi.getLeaderboard).toHaveBeenCalledWith(
-      expect.objectContaining({ search: "kro", season: 3, mmrType: 24 }),
+      expect.objectContaining({ search: "kro", season: CURRENT_SEASON, mmrType: 24 }),
       expect.anything(),
     );
 
@@ -98,7 +99,7 @@ describe("PlayerInfo search", () => {
     });
 
     expect(screen.getByTestId("location").textContent).toBe(
-      "/player/KronoX?season=3&mmrType=24",
+      `/player/KronoX?season=${CURRENT_SEASON}&mmrType=24`,
     );
   });
 
@@ -119,10 +120,10 @@ describe("PlayerInfo search", () => {
     renderHome();
 
     expect(screen.getByRole("link", { name: "Akagane" }).getAttribute("href")).toBe(
-      "/player/Akagane?season=3&mmrType=24",
+      `/player/Akagane?season=${CURRENT_SEASON}&mmrType=24`,
     );
     expect(screen.getByRole("link", { name: /Guti/ }).getAttribute("href")).toBe(
-      "/player/Guti?season=3&mmrType=24",
+      `/player/Guti?season=${CURRENT_SEASON}&mmrType=24`,
     );
 
     fireEvent.click(

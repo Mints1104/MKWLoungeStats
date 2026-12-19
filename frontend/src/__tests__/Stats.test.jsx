@@ -4,6 +4,7 @@ import { MemoryRouter, Route, Routes, useLocation } from "react-router-dom";
 import Stats from "../Stats";
 import { SettingsProvider } from "../context/SettingsContext.jsx";
 import { loungeApi } from "../api/loungeApi";
+import { CURRENT_SEASON } from "../config/seasons";
 
 vi.mock("recharts", () => {
   const passthrough = ({ children }) => <div>{children}</div>;
@@ -90,7 +91,7 @@ describe("Stats", () => {
     expect(await screen.findByText("1,234")).toBeTruthy();
     expect(screen.getByText("5,678")).toBeTruthy();
     expect(loungeApi.getPlayerStats).toHaveBeenCalledWith(
-      { season: 3, game: "mkworld24p" },
+      { season: CURRENT_SEASON, game: "mkworld24p" },
       expect.anything(),
     );
 
@@ -128,7 +129,7 @@ describe("Stats", () => {
     });
 
     expect(screen.getByTestId("location").textContent).toBe(
-      "/player/Guti?season=3&mmrType=24",
+      `/player/Guti?season=${CURRENT_SEASON}&mmrType=24`,
     );
   });
 

@@ -4,6 +4,7 @@ import { MemoryRouter, Route, Routes, useLocation } from "react-router-dom";
 import PlayerComparison from "../PlayerComparison";
 import { SettingsProvider } from "../context/SettingsContext.jsx";
 import { loungeApi } from "../api/loungeApi";
+import { CURRENT_SEASON } from "../config/seasons";
 
 vi.mock("recharts", () => {
   const passthrough = ({ children }) => <div>{children}</div>;
@@ -133,7 +134,7 @@ describe("PlayerComparison shareable links", () => {
     await compare(["Amy", "Zed"]);
 
     expect(screen.getByTestId("location").textContent).toBe(
-      "/compare?names=Amy%2CZed&season=3&mmrType=24",
+      `/compare?names=Amy%2CZed&season=${CURRENT_SEASON}&mmrType=24`,
     );
   });
 
@@ -210,7 +211,7 @@ describe("PlayerComparison", () => {
 
     expect(loungeApi.comparePlayers).toHaveBeenLastCalledWith(
       ["Zed", "Amy"],
-      3,
+      CURRENT_SEASON,
       24,
       expect.anything(),
     );

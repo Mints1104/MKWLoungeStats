@@ -84,7 +84,7 @@ app.use((req, res, next) => {
 const MAX_CACHE_SIZE = 1000;
 const MAX_PLAYER_NAME_LENGTH = 50;
 const MAX_SEARCH_LENGTH = 100;
-const CURRENT_SEASON = 3;
+const CURRENT_SEASON = 4;
 const ALLOWED_GAMES = new Set(["mkworld", "mkworld12p", "mkworld24p"]);
 const LEADERBOARD_SORT_FIELDS = new Set([
   "mmr",

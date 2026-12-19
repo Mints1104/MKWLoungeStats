@@ -1,4 +1,4 @@
-export const CURRENT_SEASON = 3;
+export const CURRENT_SEASON = 4;
 
 /** "Preseason" for season 0, otherwise "Season N". */
 export function getSeasonLabel(season) {

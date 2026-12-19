@@ -4,6 +4,7 @@ import { MemoryRouter, Route, Routes, useLocation } from "react-router-dom";
 import Records from "../Records";
 import { SettingsProvider } from "../context/SettingsContext.jsx";
 import { loungeApi } from "../api/loungeApi";
+import { CURRENT_SEASON } from "../config/seasons";
 
 vi.mock("../components/CountryFlag", () => ({ default: () => null }));
 
@@ -15,7 +16,7 @@ vi.mock("../api/loungeApi", async (importOriginal) => ({
 const player = (id, name) => ({ id, name, countryCode: "JP" });
 
 const records = {
-  season: 3,
+  season: CURRENT_SEASON,
   game: "mkworld24p",
   generatedAt: "2026-11-23T10:00:00Z",
   tableCount: 7348,
@@ -82,14 +83,14 @@ describe("Records", () => {
 
     const tierX = await screen.findByRole("region", { name: "Tier X" });
     expect(within(tierX).getByRole("link", { name: "Mus" }).getAttribute("href")).toBe(
-      "/player/Mus?season=3&mmrType=24",
+      `/player/Mus?season=${CURRENT_SEASON}&mmrType=24`,
     );
     expect(
       within(tierX).getByRole("link", { name: /108 points/ }).getAttribute("href"),
     ).toBe("/table/1158571");
     expect(screen.getByRole("region", { name: "Squad Queue" })).toBeTruthy();
     expect(screen.getByText(/Built from 7,348 tables/)).toBeTruthy();
-    expect(loungeApi.getRecords).toHaveBeenCalledWith(3, 24, expect.anything());
+    expect(loungeApi.getRecords).toHaveBeenCalledWith(CURRENT_SEASON, 24, expect.anything());
   });
 
   it("opens a team format from the URL and switches back to FFA", async () => {

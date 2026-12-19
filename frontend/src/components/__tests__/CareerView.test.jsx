@@ -3,6 +3,7 @@ import { act, fireEvent, render, screen, within } from "@testing-library/react";
 import CareerView from "../CareerView";
 import { useCareer } from "../../hooks/useCareer";
 import { loungeApi } from "../../api/loungeApi";
+import { getAllLadders } from "../../config/seasons";
 
 vi.mock("../../api/loungeApi", async (importOriginal) => ({
   ...(await importOriginal()),
@@ -65,8 +66,7 @@ describe("CareerView", () => {
       fireEvent.click(screen.getByRole("button", { name: "Show all seasons" }));
     });
 
-    // Seasons 3, 2 (24p + 12p each), 1 and 0
-    expect(loungeApi.getPlayerDetails).toHaveBeenCalledTimes(6);
+    expect(loungeApi.getPlayerDetails).toHaveBeenCalledTimes(getAllLadders().length);
     const rows = within(screen.getByRole("table")).getAllByRole("row").slice(1);
     expect(rows).toHaveLength(2);
     expect(rows[0].textContent).toContain("Season 3");
@@ -97,7 +97,9 @@ describe("CareerView", () => {
     await act(async () => {
       fireEvent.click(screen.getByRole("button", { name: "Retry" }));
     });
-    expect(loungeApi.getPlayerDetails).toHaveBeenCalledTimes(12);
+    expect(loungeApi.getPlayerDetails).toHaveBeenCalledTimes(
+      getAllLadders().length * 2,
+    );
   });
 
   it("stays open and loaded when the card remounts (the profile reloading)", async () => {
@@ -116,7 +118,7 @@ describe("CareerView", () => {
     rerender(<Career {...props} season={2} />);
 
     expect(within(screen.getByRole("table")).getAllByRole("row")).toHaveLength(2);
-    expect(loungeApi.getPlayerDetails).toHaveBeenCalledTimes(6);
+    expect(loungeApi.getPlayerDetails).toHaveBeenCalledTimes(getAllLadders().length);
   });
 
   it("starts collapsed again for a different player", async () => {

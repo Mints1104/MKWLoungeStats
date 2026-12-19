@@ -49,9 +49,9 @@ test("GET /api/table:tableid returns table data on valid id", async (t) => {
   assert.deepEqual(response.body, fakeTable);
 });
 
-test("GET /api/player/details/:name defaults to season 3", async (t) => {
+test("GET /api/player/details/:name defaults to season 4", async (t) => {
   t.mock.method(axios, "get", async (url) => {
-    assert.match(String(url), /season=3/);
+    assert.match(String(url), /season=4/);
     return { data: { name: "SomePlayer" } };
   });
 
@@ -63,9 +63,9 @@ test("GET /api/player/details/:name defaults to season 3", async (t) => {
   assert.deepEqual(response.body, { name: "SomePlayer" });
 });
 
-test("GET /api/leaderboard defaults to season 3", async (t) => {
+test("GET /api/leaderboard defaults to season 4", async (t) => {
   t.mock.method(axios, "get", async (url) => {
-    assert.match(String(url), /season=3/);
+    assert.match(String(url), /season=4/);
     return { data: { data: [], totalPlayers: 0 } };
   });
 

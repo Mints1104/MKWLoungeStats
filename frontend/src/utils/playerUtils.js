@@ -76,10 +76,11 @@ export function getThresholds(season, mmrType) {
   if (Number(season) < 2) {
     return RANK_THRESHOLDS;
   }
-  if (Number(mmrType) !== 12) {
+  // From season 4 on, 12p uses the same thresholds as 24p
+  if (Number(mmrType) !== 12 || Number(season) >= 4) {
     return RANK_THRESHOLDS_24P;
   }
-  return Number(season) >= 3 ?
+  return Number(season) === 3 ?
       RANK_THRESHOLDS_12P_SEASON_3
     : RANK_THRESHOLDS_12P_SEASON_2;
 }
